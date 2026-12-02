@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,">
+<script>
+// The packaged Firefox worker normally registers listeners in a privileged worker.
+// Here its reusable BergamotUtils runs inside a local, isolated WebView.
+window.importScripts = () => {};
+</script>
+<script src="bergamot.js"></script><script src="worker.js"></script>
+<script>
+async function translate(lines) {
+    const bytes = async name => {
+        const response = await fetch(name);
+        if (!response.ok) throw Error(name + " unavailable");
+        return response.arrayBuffer();
+    };
+    const engine = await BergamotUtils.initializeWasm(await bytes("bergamot-translator.wasm"));
+    const files = {};
+    for (const [type, name] of Object.entries({
+        model: "model.enru.intgemm.alphas.bin", vocab: "vocab.enru.spm", lex: "lex.50.50.enru.s2t.bin"
+    })) files[type] = {record: {name}, buffer: await bytes(name)};
+    const model = BergamotUtils.constructSingleTranslationModel(engine, {
+        sourceLanguage:"en", targetLanguage:"ru", languageModelFiles:files
+    });
+    const service = new engine.BlockingService({cacheSize:0});
+    return lines.map(line => {
+        const {messages, options} = BergamotUtils.getTranslationArgs(engine, line, false);
+        const result = service.translate(model, messages, options);
+        const first = result.get(0);
+        const text = first.getTranslatedText();
+        first.delete(); result.delete(); messages.delete(); options.delete();
+        return text;
+    });
+}
+</script>

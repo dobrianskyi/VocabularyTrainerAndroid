@@ -1,0 +1,13 @@
+.gradle/
+target/
+**/build/
+local.properties
+app/src/main/jniLibs/
+dist/
+*.apk
+captures/
+verification/
+.idea/
+.vscode/
+*.swp
+.DS_Store

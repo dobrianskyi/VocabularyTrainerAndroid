@@ -4,9 +4,6 @@ import android.app.AlertDialog;
 import android.util.Log;
 import com.google.androidgamesdk.GameActivity;
 import java.io.File;
-import java.io.InputStream;
-import java.nio.file.Files;
-import java.nio.file.StandardCopyOption;
 
 public final class TrainerActivity extends GameActivity {
     static { System.loadLibrary("vocabulary_trainer"); }
@@ -94,21 +91,7 @@ public final class TrainerActivity extends GameActivity {
             dialog.show();
         });
     }
-    public String prepareFiles() throws Exception {
-        File dir = new File(getFilesDir(), "assets");
-        Files.createDirectories(dir.toPath());
-        long version = getPackageManager().getPackageInfo(getPackageName(), 0).lastUpdateTime;
-        File stamp = new File(dir, "examples.version");
-        File db = new File(dir, "examples.sqlite3");
-        if (!db.isFile() || !stamp.isFile() || stamp.lastModified() != version) {
-            File tmp = File.createTempFile("examples-", ".tmp", dir);
-            try (InputStream asset = getAssets().open("examples.sqlite3")) {
-                Files.copy(asset, tmp.toPath(), StandardCopyOption.REPLACE_EXISTING);
-                Files.move(tmp.toPath(), db.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
-                stamp.createNewFile();
-                stamp.setLastModified(version);
-            } finally { tmp.delete(); }
-        }
+    public String prepareFiles() {
         return getFilesDir().getAbsolutePath();
     }
 

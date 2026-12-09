@@ -7,8 +7,8 @@ android {
         applicationId 'io.github.dobrianskyi.vocabularytrainer'
         minSdk 26
         targetSdk 34
-        versionCode 5
-        versionName '0.1.4'
+        versionCode 24
+        versionName '0.1.23'
     }
     // The QA variant can exercise ratings without writing to the real library.
     flavorDimensions 'library'
@@ -30,7 +30,7 @@ dependencies { implementation 'androidx.appcompat:appcompat:1.7.0' }
 def assetsDir = layout.buildDirectory.dir('generated/trainerAssets')
 def stageAssets = tasks.register('stageTrainerAssets', Sync) {
     into assetsDir
-    from('../../VocabularyTrainer/assets') { include 'examples.sqlite3', '*-notice.txt' }
+    from('../../VocabularyTrainer/assets') { include 'font-notice.txt', 'frequency-notice.txt', 'interface-font-notice.txt', 'lexicon-notice.txt', 'pronunciation-notice.txt' }
     from(System.getenv('VT_BERGAMOT') ?: "${System.getProperty('user.home')}/.local/share/rivplayer-experiments/bergamot-en-ru") {
         include 'worker.js', 'bergamot.js', '*.wasm', '*.bin', '*.spm', 'records.json'
         into 'model'

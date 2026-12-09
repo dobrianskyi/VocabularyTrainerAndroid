@@ -2,6 +2,7 @@
 name = "vocabulary-trainer-android"
 version = "0.1.0"
 edition = "2024"
+build = "../VocabularyTrainer/build.rs"
 
 [lib]
 name = "vocabulary_trainer"
@@ -9,7 +10,7 @@ crate-type = ["cdylib"]
 
 [dependencies]
 eframe = { version = "0.37", default-features = false, features = ["default_fonts","glow","android-game-activity"] }
-rusqlite = { version = "0.43", features = ["bundled"] }
+rusqlite = { version = "0.43", features = ["bundled", "serialize"] }
 fsrs = "7.0.0"
 chrono = "0.4"
 serde = { version = "1", features = ["derive"] }

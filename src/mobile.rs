@@ -248,7 +248,7 @@ pub extern "system" fn Java_io_github_dobrianskyi_vocabularytrainer_TrainerActiv
     {
         std::thread::spawn(move || {
             let result = folder()
-                .and_then(|folder| crate::sync::run(&root.join("VocabularyTrainer"), &folder));
+                .and_then(|folder| crate::sync::run(&root.join("VocabularyTrainer"), &folder, false));
             if let Err(e) = result {
                 eprintln!("Background sync pending: {e:#}");
             }

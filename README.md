@@ -27,3 +27,5 @@ On the home network, open Menu → Sync with computer. Startup, resuming the app
 ## Testing on a phone
 
 After building the native library, build `:app:assembleQaDebug` with Gradle. The QA app has a separate Android package and private database. Launch it with an explicit `--es testFolder vt-sync-test-…` pointing at a disposable folder. The QA variant rejects the production folder.
+
+The bilingual example TSV files remain the editable source. During each build, `build.rs` runs `scripts/build-example-db.py` to generate a read-only indexed SQLite database embedded in the application. Word lookups use that database on both desktop and Android. The database is generated, not synced; selected card examples and review history remain in the user library and sync as before. Python 3 is required at build time.

@@ -16,7 +16,6 @@ chrono = "0.4"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["float_roundtrip"] }
 flate2 = "1"
-rust-stemmers = "1.2.0"
 anyhow = "1.0.105"
 android-activity = { version = "0.6", features = ["game-activity"] }
 jni = "0.21"

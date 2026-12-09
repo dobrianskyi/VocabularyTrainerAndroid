@@ -8,10 +8,9 @@ ARM64 Android client for VocabularyTrainer. The two sibling projects compile the
 
 ![Dictionary card on tap](docs/screenshots/tap-try.jpg)
 
-- **Same FSRS-7 engine as the desktop.** Short intraday steps drill fresh and missed words the same day; graduated cards spread with deterministic fuzz. Rating buttons preview their intervals with Russian anchors; Easy appears only on graduated cards.
-- **A hint counts as Hard.** A peek at the first letter can never buy a long interval.
+- **Same Anki-compatible FSRS-6 engine as the desktop.** Short intraday steps drill fresh and missed words the same day; graduated cards spread with deterministic fuzz. All four Anki grades are always available and preview their intervals.
 - **Dictionary cards.** Tap any English word for its meanings and examples; the gold star adds exactly that sense to study.
-- **Daily quotas and honest stats.** New-word quota in Discover and Add word, 30-day retention, 7/30-day forecast and stuck words in Statistics.
+- **Daily quotas and Anki-style stats.** Review and new-card limits, True Retention, future due, card states and leeches in Statistics.
 - **Offline everything.** Examples and the English–Russian translation model ship inside the APK; no account, no cloud.
 
 ## Build and install

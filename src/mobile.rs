@@ -58,6 +58,13 @@ fn call<T>(f: impl FnOnce(&mut JNIEnv, &JObject) -> Result<T>) -> Result<T> {
     result
 }
 
+/// A light haptic tap (0 = answer shown, 1 = grade); errors are ignored.
+pub fn haptic(kind: i32) {
+    let _ = call(|env, activity| {
+        env.call_method(activity, "haptic", "(I)V", &[jni::objects::JValue::Int(kind)])?;
+        Ok(())
+    });
+}
 pub fn report(message: &str) {
     let _ = call(|env, activity| {
         let text = env.new_string(message)?;

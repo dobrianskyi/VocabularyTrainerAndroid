@@ -117,6 +117,13 @@ public final class TrainerActivity extends GameActivity {
     public String translate(String lines) throws Exception {
         return LocalTranslator.translate(this, lines);
     }
+    /** A very light tap of the vibration motor (0 = showing the answer, 1 = a grade).
+     *  It follows the system touch-feedback setting and needs no permission. */
+    public void haptic(int kind) {
+        runOnUiThread(() -> getWindow().getDecorView().performHapticFeedback(kind == 1
+                ? android.view.HapticFeedbackConstants.CONTEXT_CLICK
+                : android.view.HapticFeedbackConstants.KEYBOARD_TAP));
+    }
     public void reportStartup(String message) {
         Log.e("VocabularyTrainer", message);
         runOnUiThread(() -> new AlertDialog.Builder(this).setTitle("VocabularyTrainer")

@@ -7,8 +7,8 @@ android {
         applicationId 'io.github.dobrianskyi.vocabularytrainer'
         minSdk 26
         targetSdk 34
-        versionCode 52
-        versionName '0.1.51'
+        versionCode 53
+        versionName '0.1.52'
     }
     // The QA variant can exercise ratings without writing to the real library.
     flavorDimensions 'library'

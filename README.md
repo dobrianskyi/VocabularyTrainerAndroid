@@ -10,6 +10,9 @@ ARM64 Android client for VocabularyTrainer. The two sibling projects compile the
 
 - **Same Anki-compatible FSRS-6 engine as the desktop.** Short intraday steps drill fresh and missed words the same day; graduated cards spread with deterministic fuzz. All four Anki grades are always available and preview their intervals.
 - **Dictionary cards.** Tap any English word for its meanings and examples; the gold star adds exactly that sense to study.
+- **20,000 words in Oxford order.** The word list follows the Oxford 3000/5000 levels (A1 → C1, then rarer words); every entry has examples. Discover, statistics and the word list group words by level: A1, A2, B1, B2, C1 and C2 in parts. Update the desktop app together with this one: older versions cannot sync ranks above 11,000.
+- **Words in many tenses.** A word card shows the word in a different tense at every review (past, now, Present Perfect, will, going to…), with a one-line reason, and brings negatives and questions regularly (about 60 / 20 / 20); tapping the tense name opens a full explanation. **Study first** puts a word at the front of the new-card queue.
+- **Dictionary page.** Menu → Library → Dictionary looks up an English word (went → go) or a Russian one in any form (собаки → dog) with pronunciation, verb forms and examples.
 - **Daily quotas and Anki-style stats.** Review and new-card limits, True Retention, future due, card states and leeches in Statistics.
 - **Offline everything.** Examples and the English–Russian translation model ship inside the APK; no account, no cloud.
 
